@@ -1,4 +1,4 @@
-
+gi
 # Java DevDojo 2026 
 
 Repositório dedicado ao **estudo prático de Java**, acompanhando a **Maratona Java — Virado no Jiraya (DevDojo)** e um roteiro de evolução até **Spring Boot**.
