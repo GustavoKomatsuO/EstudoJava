@@ -1,73 +1,135 @@
-# Maratona Java — DevDojo
+# EstudoJava
 
-Aqui registro meus exemplos e exercícios da [Maratona Java Virado no Jiraya](https://www.youtube.com/playlist?list=PL62G310vn6nFIsOCC0H-C2infYgwm8SWW), do DevDojo. Uso a numeração original das aulas para ligar cada trecho de código ao vídeo correspondente.
+Repositório de estudos de **Java 17 e Spring Boot**. Começo com exercícios da Maratona Java do DevDojo e aplico os conceitos em um catálogo musical. No exercício final, crio uma API de empréstimos para testar se consigo usar os mesmos conceitos em outro contexto.
 
-O objetivo é conseguir resolver um problema em Java e explicar as decisões que tomei. Por exemplo, uma playlist serve para praticar associação entre objetos, ordem de reprodução e cálculo da duração total.
+## Sumário
 
-## Como acompanhar
+1. [Roteiro de estudos](#roteiro-de-estudos)
+   - [Java e DevDojo](#java-e-devdojo)
+   - [Spring Boot](#spring-boot)
+2. [Ferramentas e tecnologias](#ferramentas-e-tecnologias)
+3. [Organização do repositório](#organização-do-repositório)
+   - [Módulos de Java](#módulos-de-java)
+   - [Projetos Spring](#projetos-spring)
+4. [Como executar](#como-executar)
+5. [Branches, commits e pull requests](#branches-commits-e-pull-requests)
+6. [Materiais de estudo](#materiais-de-estudo)
 
-- [Índice oficial das aulas](https://github.com/devdojobr/maratona-java-virado-no-jiraya#readme)
-- [Branches dos módulos](https://github.com/GustavoKomatsuO/java_DevDojo/branches)
-- [PRs de estudo](https://github.com/GustavoKomatsuO/java_DevDojo/pulls?q=is%3Apr)
-- [Histórico de aulas em develop](https://github.com/GustavoKomatsuO/java_DevDojo/commits/develop/)
+## Roteiro de estudos
 
-## Módulos e pastas
+O roteiro indica o que pretendo estudar e entregar. O código publicado em cada branch e as [pull requests](https://github.com/GustavoKomatsuO/EstudoJava/pulls?q=is%3Apr) registram o progresso. D01 a D13 identificam os dias de estudo. Os números das aulas seguem o índice original de cada curso.
 
-Cada módulo tem uma branch numerada e uma pasta em `src/modulos/`. O número do módulo indica a posição na organização do repositório. O número da aula segue o curso.
+### Java e DevDojo
 
-| Módulo | Branch | Pasta | Aulas |
+A revisão inicial passa por tipos primitivos, operadores, condicionais, laços, arrays, classes, métodos, encapsulamento e construtores. O intensivo começa na aula 62 e reúne 122 aulas selecionadas.
+
+| Dia | Aulas do DevDojo | Conteúdo | Prática e entrega |
 | --- | --- | --- | --- |
-| Tipos primitivos | `01-tipos-primitivos` | `m01_TiposPrimitivos` | 10 a 14 |
-| Operadores | `02-operadores` | `m02_Operadores` | 15 a 19 |
+| D01 | 62–79 | `static`, associação, herança, sobrescrita e `final` | Modelar artista, álbum e faixa. Explicar quando usar composição. |
+| D02 | 80–97 | Enum, abstração, interfaces, polimorfismo e exceções | Trocar o player por uma implementação de teste sem alterar o serviço. |
+| D03 | 98–109, 111, 119, 121–123 | Exceções, wrappers, strings e datas | Tratar entradas inválidas e calcular a validade de um código temporário. |
+| D04 | 138, 144–147, 161–173 | Arquivos, igualdade, Big-O, listas e ordenação | Ler um catálogo local e distinguir faixas de mesmo título por ID. |
+| D05 | 174–188, 193–194 | Set, Map, Queue, generics e comportamentos parametrizados | Buscar por ID e preservar a ordem da fila de reprodução. |
+| D06 | 195–210, 213–215 | Lambdas, referências de método, Optional e streams | Filtrar, agrupar por artista e calcular a duração de uma playlist. |
+| D07 | 246–249, 251–256, 268, 274, 280–281, 283 | Builder, Factory, Singleton, DTO, Docker, Maven, JDBC, transações, JUnit e records | Persistir uma faixa, demonstrar rollback e testar as regras. |
 
-Esses nomes mostram o padrão de organização. Os arquivos de cada módulo ficam disponíveis no GitHub depois do primeiro push da respectiva branch.
+### Spring Boot
 
-## Trilha de Java
+O projeto `catalogo-musical` cresce de D08 a D12. Em D13, o projeto `biblioteca` começa em uma base vazia. As pastas abaixo serão criadas durante as aulas.
 
-| Etapa | O que praticar |
+| Dia | Tema | Prática e entrega |
+| --- | --- | --- |
+| D08 | Spring Boot, injeção de dependências, REST, JPA, Hibernate, MySQL e Flyway | Criar o CRUD de artistas e faixas com DTO, paginação, validação, tratamento de erros, transações e contrato OpenAPI. |
+| D09 | Spring Security, BCrypt, JWT, sessões e JavaMailSender | Testar cadastro, confirmação por e-mail, recuperação de senha, rotação de token, logout e permissões. |
+| D10 | MVC, Thymeleaf, CSRF, upload, armazenamento e HTTP Range | Renderizar o catálogo e proteger a playlist. Buscar um trecho de áudio e simular a retomada de um download offline. |
+| D11 | Spring WebSocket, STOMP, chat e Jam | Restringir conversas aos participantes, sincronizar os players e testar reconexão e comandos repetidos. |
+| D12 | Testes, desempenho, integração contínua e Azure | Medir consultas, reproduzir uma falha no build e planejar monitoramento, carga e recuperação. |
+| D13 | Avaliação independente | Criar uma API de empréstimos com persistência, autorização, teste negativo e instruções para execução. |
+
+## Ferramentas e tecnologias
+
+| Área | Ferramentas previstas | Aplicação |
+| --- | --- | --- |
+| Desenvolvimento | JDK 17, IntelliJ IDEA, Git e GitHub | Compilar, depurar e acompanhar uma aula por commit. |
+| Build e ambiente | Maven, Maven Wrapper e Docker | Reproduzir o build e iniciar serviços locais. |
+| Dados | MySQL, MySQL Workbench, JDBC, Spring Data JPA, Hibernate e Flyway | Consultar e persistir dados e versionar o esquema. |
+| API e web | Spring Boot 3.5.16, Spring MVC, Bean Validation, Thymeleaf e springdoc OpenAPI | Implementar rotas, formulários, páginas e documentação da API. |
+| Identidade e e-mail | Spring Security, BCrypt, JWT, JavaMailSender e Mailpit | Controlar o acesso e testar e-mails em ambiente local. |
+| Tempo real | Spring WebSocket e STOMP | Trocar mensagens e comandos da Jam. O player busca o áudio por HTTP. |
+| Qualidade | JUnit, Mockito, MockMvc, Testcontainers, GitHub Actions e k6 | Testar regras, rotas, integração com MySQL e carga local. |
+| Operação | Actuator, Azure Container Apps, Container Registry e Blob Storage | Estudar métricas, implantação e armazenamento. É possível usar arquivos locais durante as aulas. |
+
+## Organização do repositório
+
+### Módulos de Java
+
+As pastas seguem a numeração dos módulos. Cada exercício simples pode ter seu próprio método `main`.
+
+| Branch | Diretório de referência | Aulas |
+| --- | --- | --- |
+| `01-tipos-primitivos` | `src/modulos/m01_TiposPrimitivos/` | 10 a 14 |
+| `02-operadores` | `src/modulos/m02_Operadores/` | 15 a 19 |
+
+### Projetos Spring
+
+A pasta `spring/` ficará ao lado de `src/`. Cada aplicação terá seu próprio `pom.xml`, Maven Wrapper e diretório de testes. O código de produção do [streaming da equipe](https://github.com/KusKusDosKlan/streaming_de_musica) continua no repositório do grupo.
+
+| Caminho planejado | Responsabilidade |
 | --- | --- |
-| Fundamentos | Tipos, casting, operadores, decisões, laços e arrays |
-| Orientação a objetos | Classes, métodos, encapsulamento, construtores, associação, herança, interfaces e polimorfismo |
-| Tratamento de dados | Exceções, strings, datas, arquivos e comparação de objetos |
-| Coleções | Listas, conjuntos, mapas, filas, ordenação e generics |
-| Java funcional | Lambdas, referências de método, Optional e Stream API |
-| Organização do código | Builder, Factory, Singleton, DTO e records |
-| Persistência e testes | Maven, Docker, MySQL, JDBC, transações e JUnit |
+| `spring/catalogo-musical/` | Aplicação principal das aulas de Spring. |
+| `spring/biblioteca/` | Avaliação final independente, com banco de teste separado. |
+| `docs/` | Contratos HTTP, decisões e instruções de execução. |
 
-O código das aulas fica aqui. A aplicação de Java e Spring Boot no [projeto de streaming de música](https://github.com/KusKusDosKlan/streaming_de_musica) é acompanhada no repositório da equipe.
+No catálogo, o pacote raiz será `br.com.estudojava.catalogo`. Cada funcionalidade concentra suas próprias classes. Por exemplo, a requisição para cadastrar uma faixa passa por `FaixaController`, `FaixaService` e `FaixaRepository`.
 
-## Como executar um exemplo
+| Caminho dentro de `spring/catalogo-musical/` | O que guardar |
+| --- | --- |
+| `src/main/java/br/com/estudojava/catalogo/` | Classe `CatalogoApplication` e pacotes `artista`, `album`, `faixa`, `playlist`, `conta`, `seguranca`, `email`, `audio`, `chat`, `jam` e `config`. |
+| `src/main/resources/db/migration/` | Migrações SQL do Flyway. |
+| `src/main/resources/templates/` e `static/` | Páginas Thymeleaf, estilos e JavaScript do player. |
+| `src/main/resources/application.yml` | Configurações por perfil e referências a variáveis de ambiente. |
+| `src/test/java/br/com/estudojava/catalogo/` | Testes organizados pelos mesmos pacotes da aplicação. |
 
-1. Instale o JDK 17 e clone o repositório.
+## Como executar
 
-   ```bash
-   git clone https://github.com/GustavoKomatsuO/java_DevDojo.git
-   cd java_DevDojo
-   git fetch origin
-   git branch --remotes
-   ```
+Para baixar o repositório e conferir os módulos integrados, use o terminal.
 
-2. Escolha uma branch publicada que contenha o módulo. Use `git switch develop` para os módulos já integrados.
-3. Abra a pasta no IntelliJ IDEA e configure o JDK 17. Se necessário, marque `src` como **Sources Root**.
-4. Abra a classe com o método `main` e clique em **Run**. No módulo de tipos primitivos, por exemplo, o caminho de referência é `src/modulos/m01_TiposPrimitivos/Casting.java`.
-
-## Como registro cada aula
-
-Crio a branch do módulo a partir de `develop`. Cada commit de estudo corresponde a uma aula e leva o título dela, sem prefixo. Por exemplo, o histórico de tipos primitivos pode ficar assim.
-
-```text
-Aula 10 - Tipos primitivos pt 01 - convenções de variáveis
-Aula 11 - Tipos primitivos pt 02 - declaração e tamanho em memória
-Aula 12 - Tipos primitivos pt 03 - casting
+```bash
+git clone https://github.com/GustavoKomatsuO/EstudoJava.git
+cd EstudoJava
+git switch develop
 ```
 
-Se uma decisão precisar de contexto, registro a explicação no corpo do commit, abaixo do título. Para a aula 12, por exemplo, vale explicar por que converter `1000` de `int` para `byte` produz `-24`.
+**Java puro.** Abra a raiz no IntelliJ IDEA, selecione o JDK 17 e marque `src` como **Sources Root** se necessário. Na branch que contém o exercício, abra a classe com `main` e use **Run**.
 
-## Pull requests
+**Spring Boot.** Quando o projeto estiver publicado, abra o `pom.xml` da aplicação no IntelliJ. Configure o banco local de acordo com o perfil de estudo. No Git Bash, a partir da raiz, execute os comandos abaixo.
 
-Ao terminar um módulo, abro uma PR da branch numerada para `develop`. O [modelo de PR](.github/pull_request_template.md) reúne o objetivo, as aulas estudadas, os conhecimentos adquiridos e os exercícios. Marco apenas o que já concluí.
+```bash
+cd spring/catalogo-musical
+./mvnw test
+./mvnw spring-boot:run
+```
 
-**Exemplo de título**  
-`Módulo 01 - Tipos primitivos (aulas 10 a 14)`
+No PowerShell, use `.\\mvnw.cmd` no lugar de `./mvnw`. Mantenha senhas, tokens, arquivos de áudio e configurações privadas fora do Git.
 
-Uso o merge que preserva os commits individuais das aulas. A branch `main` reúne os módulos consolidados a partir de `develop`.
+## Branches, commits e pull requests
+
+1. Parto de `develop` e abro uma branch numerada por módulo. Exemplos de Spring seguem o mesmo padrão, como `36-spring-fundamentos` e `37-spring-seguranca`.
+2. Faço um commit por aula. O título identifica a aula. Quando uma decisão precisa de contexto, uso o corpo do commit.
+3. Ao concluir o módulo, abro uma PR para `develop` com o [modelo de estudo](.github/pull_request_template.md).
+4. Preservo os commits individuais ao integrar a PR. A `main` reúne os módulos consolidados.
+
+Exemplos de títulos de commit, um para cada etapa.
+
+```text
+Aula 12 - Tipos primitivos pt 03 - casting
+Spring Boot - Aula 01 - criação do projeto e injeção de dependências
+```
+
+## Materiais de estudo
+
+- [DevDojo — Maratona Java](https://www.youtube.com/playlist?list=PL62G310vn6nFIsOCC0H-C2infYgwm8SWW) e [índice de aulas](https://github.com/devdojobr/maratona-java-virado-no-jiraya#readme)
+- [Michelli Brito — Spring Boot 3](https://www.youtube.com/watch?v=wlYvA2b1BWI)
+- [Giuliana Bezerra — Spring Security e JWT](https://www.youtube.com/watch?v=kEJ8a1w4a2Q)
+- [Michelli Brito — envio de e-mail](https://www.youtube.com/watch?v=ZnECi2gatMs&t=5654s) e [Amigoscode — confirmação da conta](https://www.youtube.com/watch?v=QwQuro7ekvc&t=3799s)
+- [Matheus Leandro Ferreira — WebSocket e STOMP](https://www.youtube.com/watch?v=NScLI1keO-0) e [Ali Bouali — chat individual](https://www.youtube.com/watch?v=7T-HnTE6v64&t=203s)
