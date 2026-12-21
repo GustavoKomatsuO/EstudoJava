@@ -9,8 +9,10 @@ Repositório de estudos de **Java 17 e Spring Boot**. Começo com exercícios da
    - [Spring Boot](#spring-boot)
 2. [Ferramentas e tecnologias](#ferramentas-e-tecnologias)
 3. [Organização do repositório](#organização-do-repositório)
+   - [Arquitetura das pastas](#arquitetura-das-pastas)
    - [Módulos de Java](#módulos-de-java)
    - [Projetos Spring](#projetos-spring)
+     - [Estrutura do catálogo musical](#estrutura-do-catálogo-musical)
 4. [Como executar](#como-executar)
 5. [Branches, commits e pull requests](#branches-commits-e-pull-requests)
 6. [Materiais de estudo](#materiais-de-estudo)
@@ -61,6 +63,33 @@ O projeto `catalogo-musical` cresce de D08 a D12. Em D13, o projeto `biblioteca`
 
 ## Organização do repositório
 
+### Arquitetura das pastas
+
+A árvore mostra a estrutura prevista ao longo das aulas. O README e o modelo de PR já estão em `develop`. Os módulos do DevDojo aparecem conforme os exercícios são publicados, e os projetos Spring começam no dia D08.
+
+```text
+EstudoJava/
+├── .github/
+│   └── pull_request_template.md
+├── src/
+│   └── modulos/                       # D01 a D07 · Java puro
+│       ├── m01_TiposPrimitivos/
+│       │   ├── TiposPrimitivos.java
+│       │   └── Casting.java
+│       ├── m02_Operadores/
+│       ├── …
+│       └── m35_Records/
+├── spring/
+│   ├── catalogo-musical/              # D08 a D12 · API e player
+│   └── biblioteca/                   # D13 · avaliação independente
+├── docs/
+│   ├── anotacoes/
+│   ├── imagens/
+│   └── api/
+├── .gitignore
+└── README.md
+```
+
 ### Módulos de Java
 
 As pastas seguem a numeração dos módulos. Cada exercício simples pode ter seu próprio método `main`.
@@ -81,6 +110,56 @@ A pasta `spring/` ficará ao lado de `src/`. Cada aplicação terá seu próprio
 | `docs/` | Contratos HTTP, decisões e instruções de execução. |
 
 No catálogo, o pacote raiz será `br.com.estudojava.catalogo`. Cada funcionalidade concentra suas próprias classes. Por exemplo, a requisição para cadastrar uma faixa passa por `FaixaController`, `FaixaService` e `FaixaRepository`.
+
+#### Estrutura do catálogo musical
+
+A árvore detalha o pacote `faixa` como exemplo. Os demais pacotes seguem a mesma organização quando precisam dessas classes.
+
+```text
+spring/catalogo-musical/
+├── .mvn/
+│   └── wrapper/
+├── mvnw
+├── mvnw.cmd
+├── pom.xml
+└── src/
+    ├── main/
+    │   ├── java/br/com/estudojava/catalogo/
+    │   │   ├── CatalogoApplication.java
+    │   │   ├── artista/
+    │   │   ├── album/
+    │   │   ├── faixa/
+    │   │   │   ├── Faixa.java
+    │   │   │   ├── FaixaController.java
+    │   │   │   ├── FaixaService.java
+    │   │   │   ├── FaixaRepository.java
+    │   │   │   ├── dto/
+    │   │   │   │   ├── FaixaRequest.java
+    │   │   │   │   └── FaixaResponse.java
+    │   │   │   └── exception/
+    │   │   │       └── FaixaNaoEncontradaException.java
+    │   │   ├── playlist/
+    │   │   ├── conta/
+    │   │   ├── seguranca/
+    │   │   ├── email/
+    │   │   ├── audio/
+    │   │   ├── chat/
+    │   │   ├── jam/
+    │   │   └── config/
+    │   └── resources/
+    │       ├── application.yml
+    │       ├── db/migration/          # Flyway
+    │       ├── templates/             # Thymeleaf
+    │       └── static/                # CSS e JavaScript
+    └── test/
+        └── java/br/com/estudojava/catalogo/
+            └── faixa/
+                ├── FaixaControllerTest.java
+                ├── FaixaServiceTest.java
+                └── FaixaRepositoryTest.java
+```
+
+O projeto `spring/biblioteca/` terá a mesma estrutura Maven, com a classe `BibliotecaApplication` no pacote `br.com.estudojava.biblioteca`, os pacotes `livro` e `emprestimo` e suas próprias migrações e testes.
 
 | Caminho dentro de `spring/catalogo-musical/` | O que guardar |
 | --- | --- |
