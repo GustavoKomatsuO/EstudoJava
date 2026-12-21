@@ -1,91 +1,73 @@
+# Maratona Java — DevDojo
 
-# Java DevDojo 2026 
+Aqui registro meus exemplos e exercícios da [Maratona Java Virado no Jiraya](https://www.youtube.com/playlist?list=PL62G310vn6nFIsOCC0H-C2infYgwm8SWW), do DevDojo. Uso a numeração original das aulas para ligar cada trecho de código ao vídeo correspondente.
 
-Repositório dedicado ao **estudo prático de Java**, acompanhando a **Maratona Java — Virado no Jiraya (DevDojo)** e um roteiro de evolução até **Spring Boot**.
+O objetivo é conseguir resolver um problema em Java e explicar as decisões que tomei. Por exemplo, uma playlist serve para praticar associação entre objetos, ordem de reprodução e cálculo da duração total.
 
-> **Objetivo:** construir uma base sólida em Java para desenvolver o backend de um **sistema de streaming de música**. Este repositório registra o aprendizado; **não é a aplicação de streaming pronta**.
+## Como acompanhar
 
-##  Objetivo para este estudo de Java
+- [Índice oficial das aulas](https://github.com/devdojobr/maratona-java-virado-no-jiraya#readme)
+- [Branches dos módulos](https://github.com/GustavoKomatsuO/java_DevDojo/branches)
+- [PRs de estudo](https://github.com/GustavoKomatsuO/java_DevDojo/pulls?q=is%3Apr)
+- [Histórico de aulas em develop](https://github.com/GustavoKomatsuO/java_DevDojo/commits/develop/)
 
-O objetivo vai além dos exercícios da linguagem: aplicar os conceitos em uma **API REST para streaming musical**, responsável por funcionalidades como:
+## Módulos e pastas
 
-- Cadastro e consulta de **artistas, álbuns e músicas**;
-- Gerenciamento de **usuários e playlists**;
-- **Autenticação e autorização** de acesso;
-- Persistência de dados em **MySQL**;
-- **Upload, armazenamento e reprodução de áudio** via servidor;
-- Integração futura com **painel administrativo em PHP**, aplicação web e aplicativo Android.
+Cada módulo tem uma branch numerada e uma pasta em `src/modulos/`. O número do módulo indica a posição na organização do repositório. O número da aula segue o curso.
 
-A reprodução **offline no Android**, com download local e sincronização, faz parte da evolução posterior do sistema.
+| Módulo | Branch | Pasta | Aulas |
+| --- | --- | --- | --- |
+| Tipos primitivos | `01-tipos-primitivos` | `m01_TiposPrimitivos` | 10 a 14 |
+| Operadores | `02-operadores` | `m02_Operadores` | 15 a 19 |
 
-O estudo de classes, objetos e métodos ajuda a modelar músicas e artistas; encapsulamento e validações protegem as regras do domínio; coleções organizam catálogos e playlists; e Spring Boot permitirá disponibilizar esses recursos por uma API.
+Esses nomes mostram o padrão de organização. Os arquivos de cada módulo ficam disponíveis no GitHub depois do primeiro push da respectiva branch.
 
-##  Conteúdo do repositório
+## Trilha de Java
 
-Exercícios e experimentos em Java, organizados em `src/modulos/`:
-
-| Diretório | Conteúdo |
+| Etapa | O que praticar |
 | --- | --- |
-| [`introducaoBasicoExercicios`](src/modulos/introducaoBasicoExercicios) | Condicionais, laços e exercícios de lógica |
-| [`introducaoClasses`](src/modulos/introducaoClasses) | Classes, objetos, atributos e instanciação |
-| [`introducaoMetodos`](src/modulos/introducaoMetodos) | Métodos, parâmetros, retorno, `this`, arrays, varargs e encapsulamento |
-| [`sobrecargaMetodos`](src/modulos/sobrecargaMetodos) | Sobrecarga de métodos e reutilização da inicialização com diferentes parâmetros |
-| [`construtores`](src/modulos/construtores) | Inicialização de objetos, sobrecarga de construtores e encadeamento com `this(...)` |
-| [`blocosDeInicializacao`](src/modulos/blocosDeInicializacao) | Blocos de inicialização de instância e preparação de atributos antes do corpo do construtor |
-| [`modificadorEstatico`](src/modulos/modificadorEstatico) | Atributos e métodos `static`, estado compartilhado entre instâncias e blocos estáticos |
+| Fundamentos | Tipos, casting, operadores, decisões, laços e arrays |
+| Orientação a objetos | Classes, métodos, encapsulamento, construtores, associação, herança, interfaces e polimorfismo |
+| Tratamento de dados | Exceções, strings, datas, arquivos e comparação de objetos |
+| Coleções | Listas, conjuntos, mapas, filas, ordenação e generics |
+| Java funcional | Lambdas, referências de método, Optional e Stream API |
+| Organização do código | Builder, Factory, Singleton, DTO e records |
+| Persistência e testes | Maven, Docker, MySQL, JDBC, transações e JUnit |
 
-Nos exercícios de métodos há exemplos com `Calculadora`, `Estudante`, `Pessoa` e `Funcionario`, incluindo passagem de argumentos, getters/setters e cálculo de média salarial.
+O código das aulas fica aqui. A aplicação de Java e Spring Boot no [projeto de streaming de música](https://github.com/KusKusDosKlan/streaming_de_musica) é acompanhada no repositório da equipe.
 
-Os módulos de sobrecarga, construtores e inicialização utilizam a classe `Anime`. O módulo de modificadores estáticos também inclui `Carro`, demonstrando a diferença entre atributos de cada objeto e valores compartilhados pela classe.
+## Como executar um exemplo
 
-obs: Depois vou atualizando enquanto o estudo progride.
+1. Instale o JDK 17 e clone o repositório.
 
-##  Roteiro de estudos
-
-O planejamento de **5 semanas (12/10 a 14/11/2026)** prevê **30 dias de 3 horas**, totalizando **90 horas** entre estudo e prática.
-
-| Semana | Foco | Aplicação prevista |
-| --- | --- | --- |
-| **1** | POO: classes, métodos, encapsulamento, associações e herança | Primeiros modelos do catálogo musical |
-| **2** | Interfaces, polimorfismo, exceções e coleções | Organização de faixas, playlists e armazenamento |
-| **3** | Generics, lambdas, Streams, testes e início do Spring | Projeto integrador de POO e introdução à injeção de dependência |
-| **4** | API REST, JPA, MySQL, migrations e testes | CRUD de artistas, álbuns e músicas |
-| **5** | Spring Security, autenticação, upload e streaming | Login, playlists protegidas e reprodução de áudio |
-
-**Meta do roteiro:** chegar a uma primeira **API local** com catálogo, login, playlists e ao menos uma faixa reproduzível. A implementação completa, especialmente o offline, exige continuidade após essas cinco semanas.
-
-##  Ferramentas de estudo
-
-**Em uso nesta etapa de estudos**
-- Java
-- IntelliJ IDEA
-- Git e GitHub
-
-**Previstas para o desenvolvimento do streaming**
-- Java 17;
-- Spring Boot 4, Spring Web, Spring Data JPA e Spring Security;
-- Maven, MySQL, e JUnit;
-- API REST para integração com PHP, web e Android.
-
-
-##  Como executar os exercícios
-
-1. Clone o repositório:
    ```bash
-   git clone https://github.com/GustavoKomatsuO/java-DevDojo-2026.git
+   git clone https://github.com/GustavoKomatsuO/java_DevDojo.git
+   cd java_DevDojo
+   git fetch origin
+   git branch --remotes
    ```
-2. Abra a pasta no **IntelliJ IDEA** com um JDK configurado.
-3. Acesse `src/modulos/` e escolha um exemplo com método `main` (por exemplo, `introducaoMetodos/test/Calculadora/CalculadoraMain.java`).
-4. Execute a classe pelo botão **Run** da IDE.
 
-Cada exercício é independente; ainda não há uma aplicação Spring Boot executável neste repositório.
+2. Escolha uma branch publicada que contenha o módulo. Use `git switch develop` para os módulos já integrados.
+3. Abra a pasta no IntelliJ IDEA e configure o JDK 17. Se necessário, marque `src` como **Sources Root**.
+4. Abra a classe com o método `main` e clique em **Run**. No módulo de tipos primitivos, por exemplo, o caminho de referência é `src/modulos/m01_TiposPrimitivos/Casting.java`.
 
-##  Organização e evolução
+## Como registro cada aula
 
-O histórico de commits e as branches documentam a evolução dos estudos, com exemplos práticos e pequenas melhorias no código. Novos assuntos serão acrescentados conforme o avanço no roteiro.
+Crio a branch do módulo a partir de `develop`. Cada commit de estudo corresponde a uma aula e leva o título dela, sem prefixo. Por exemplo, o histórico de tipos primitivos pode ficar assim.
 
-**Projeto de referência para a aplicação final:** [Streaming de Música](https://github.com/KusKusDosKlan/streaming_de_musica).
+```text
+Aula 10 - Tipos primitivos pt 01 - convenções de variáveis
+Aula 11 - Tipos primitivos pt 02 - declaração e tamanho em memória
+Aula 12 - Tipos primitivos pt 03 - casting
+```
 
----
+Se uma decisão precisar de contexto, registro a explicação no corpo do commit, abaixo do título. Para a aula 12, por exemplo, vale explicar por que converter `1000` de `int` para `byte` produz `-24`.
 
-**Finalidade:** estudar Java com prática contínua, consolidar Programação Orientada a Objetos e adquirir a base necessária para implementar um backend de streaming musical com Spring Boot.
+## Pull requests
+
+Ao terminar um módulo, abro uma PR da branch numerada para `develop`. O [modelo de PR](.github/pull_request_template.md) reúne o objetivo, as aulas estudadas, os conhecimentos adquiridos e os exercícios. Marco apenas o que já concluí.
+
+**Exemplo de título**  
+`Módulo 01 - Tipos primitivos (aulas 10 a 14)`
+
+Uso o merge que preserva os commits individuais das aulas. A branch `main` reúne os módulos consolidados a partir de `develop`.
