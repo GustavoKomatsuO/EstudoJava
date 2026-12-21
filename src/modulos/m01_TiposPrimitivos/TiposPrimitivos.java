@@ -21,7 +21,7 @@ public class TiposPrimitivos {
         long numeroGrande = scanner.nextLong();
 
         System.out.println("Ele tem "+idade+" anos em int");
-        System.out.println("Ele tem "+idade+" anos em byte");
+        System.out.println("Ele tem "+idadeByte+" anos em byte");
         System.out.println("Salario é de "+salarioDouble+" em Double");
         System.out.println("Salario é de "+salarioFloat+" em Float");
     }
