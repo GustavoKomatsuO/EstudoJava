@@ -1,4 +1,4 @@
-package modulos._1_TiposPrimitivos;
+package modulos.m01_TiposPrimitivos.exercicios;
 
 public class Casting {
     public static void main(String[] args) {

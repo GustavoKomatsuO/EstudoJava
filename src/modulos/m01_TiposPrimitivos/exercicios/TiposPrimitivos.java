@@ -1,4 +1,4 @@
-package modulos._1_TiposPrimitivos;
+package modulos.m01_TiposPrimitivos.exercicios;
 
 import java.util.Scanner;
 
