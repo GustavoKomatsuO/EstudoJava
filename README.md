@@ -1,3 +1,4 @@
+
 # EstudoJava
 
 Repositório de estudos de **Java 17 e Spring Boot**. Começo com exercícios da Maratona Java do DevDojo e aplico os conceitos em um catálogo musical. No exercício final, crio uma API de empréstimos para testar se consigo usar os mesmos conceitos em outro contexto.

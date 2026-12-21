@@ -1,0 +1,84 @@
+name: Abrir PR de estudo
+
+on:
+  push:
+    branches-ignore:
+      - main
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: abrir-pr-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  abrir:
+    if: github.repository == 'GustavoKomatsuO/EstudoJava' && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Abrir somente se a branch tiver mudanças sem PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import json
+          import os
+          import re
+          import subprocess
+          from urllib.parse import quote, urlencode
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          head = os.environ["GITHUB_REF_NAME"]
+          base = "main" if head == "develop" else "develop"
+
+          def api(path, payload=None):
+              args = ["gh", "api", f"repos/{repo}/{path}"]
+              data = None
+              if payload is not None:
+                  args += ["--method", "POST", "--input", "-"]
+                  data = json.dumps(payload)
+              return json.loads(subprocess.check_output(args, text=True, input=data))
+
+          def abertas():
+              params = urlencode({"state": "open", "head": f"{repo.split('/')[0]}:{head}"})
+              return api("pulls?" + params)
+
+          if abertas():
+              print("Já existe uma PR para esta branch.")
+              raise SystemExit(0)
+
+          diff = api(f"compare/{base}...{quote(head, safe='')}")
+          if not diff["ahead_by"] or not diff["files"]:
+              print("Nenhuma mudança para integrar.")
+              raise SystemExit(0)
+          if diff["commits"][-1]["sha"] != os.environ["GITHUB_SHA"]:
+              print("Uma publicação mais recente substituiu este push.")
+              raise SystemExit(0)
+
+          modulo = re.fullmatch(r"(\d+)-([\w-]+)", head)
+          if head == "develop":
+              titulo = "Integrar os estudos de Java à main"
+          elif modulo:
+              tema = modulo[2].replace("-", " ").capitalize()
+              titulo = f"Módulo {modulo[1]} - {tema}"
+          else:
+              titulo = "Atualizar os estudos de Java"
+
+          corpo = (
+              "<!-- estudojava:inicio -->\n"
+              "## Objetivo\n\n"
+              f"Revisar {diff['ahead_by']} commit(s) antes da integração em `{base}`.\n\n"
+              "Descrição inicial gerada pelo GitHub Actions. "
+              "A revisão e o merge são manuais.\n"
+              "<!-- estudojava:fim -->"
+          )
+          try:
+              pr = api("pulls", {"head": head, "base": base, "title": titulo[:200], "body": corpo})
+              print(pr["html_url"])
+          except subprocess.CalledProcessError:
+              if not abertas():
+                  raise
+              print("A PR foi aberta durante a execução.")
