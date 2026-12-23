@@ -12,7 +12,7 @@ public class BreakParcelasCarro {
         System.out.println(cont);
 
 
-        double valorTotal = 55300;
+        double valorTotal = 55000;
         for (int parcelaS = 1; parcelaS <= valorTotal; parcelaS++) {
             double valorParcela = valorTotal / parcelaS;
             if (valorParcela < 1000) {
