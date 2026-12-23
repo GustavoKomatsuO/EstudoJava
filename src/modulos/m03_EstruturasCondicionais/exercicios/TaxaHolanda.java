@@ -4,6 +4,7 @@ import java.util.Scanner;
 
 public class TaxaHolanda {
     public static void main(String[] args) {
+        //Aula 24 foi apenas resolução desse exercicio (o meu esta correto)
         Scanner scanner = new Scanner(System.in);
 
         System.out.print("Digite o seu salario : ");
