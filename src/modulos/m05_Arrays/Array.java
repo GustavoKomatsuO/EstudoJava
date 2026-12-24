@@ -5,7 +5,6 @@ public class Array {
 
         //Array é de tipo reference
         //Instanciando
-        //tipo [] nomeVariavel
         int [] idades = new int[3];
 
         idades[0] = 1;
@@ -14,5 +13,11 @@ public class Array {
 
 
         System.out.println(idades[2]);
+
+        //Aula 33 foi so sobbre o padrão de inicialização dos tipos primitivos no array
+
+        // byte, short, int, long, float, double = 0
+        // char = '\u0000', ''
+        // String = null
     }
 }
