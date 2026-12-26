@@ -71,4 +71,18 @@ public class Calculadora {
     }
 
     //Aula 47 é apenas ele explicando que da para usar o return em metodos void, usar o return como um break.
+
+
+    //As variaveis dentro do metodo e as que estão no test ocupam espaços diferentes em memoria
+    //Quando você passa uma variavel para um metodo na realidade esta passando uma copia do valor,
+    //porque se não o numero que foi passado seria alterado pelo valor da variavel que esta dentro do metodo
+    public void alteraNumeros(int num1, int num2){
+        num1 = 10;
+        num2 = 20;
+
+        System.out.println("Dentro do metodo: ");
+        System.out.println("Num1: "+num1);
+        System.out.println("Num2: "+num2);
+        System.out.println("--------------");
+    }
 }
