@@ -85,4 +85,24 @@ public class Calculadora {
         System.out.println("Num2: "+num2);
         System.out.println("--------------");
     }
+
+    public void somaArray(int[] numeros){
+        int soma = 0;
+        int num;
+        for (num = 0; num < numeros.length; ++num){
+            System.out.printf("Num[%d] = %d\n",num,numeros[num]);
+            soma += numeros[num];
+        }
+        System.out.printf("Array: %d",soma);
+    }
+
+    public void somaVarArgs(int... numeros){
+        int soma = 0;
+        int num;
+        for (num = 0; num < numeros.length; ++num){
+            System.out.printf("Num[%d] = %d\n",num,numeros[num]);
+            soma += numeros[num];
+        }
+        System.out.printf("VarArgs: %d",soma);
+    }
 }

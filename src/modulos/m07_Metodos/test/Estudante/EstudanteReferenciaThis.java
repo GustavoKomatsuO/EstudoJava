@@ -1,4 +1,4 @@
-package modulos.m07_Metodos.test;
+package modulos.m07_Metodos.test.Estudante;
 
 import modulos.m07_Metodos.model.Estudante;
 
