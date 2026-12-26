@@ -10,5 +10,10 @@ public class PrintEstudante {
         System.out.println(estudante.nome);
         System.out.println(estudante.idade);
         System.out.println(estudante.sexo);
+        estudante.nome = "SubstituiOriginal";
+        //Quando chama novamente o metodo imprime ele ja alterou quando o metodo executou, substiuindo o valor original
+        //dos objetos. Logo é uma boa pratica n alterar o valor de um objeto dentro de um metodo de parametros tipo reference
+        //a menos que o objetivo do metodo seja atualizar esse objeto (como em um metodo atualizarMedia()
+        //que salva a nova nota do estudante).
     }
 }

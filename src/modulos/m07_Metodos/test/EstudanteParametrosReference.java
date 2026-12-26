@@ -19,5 +19,8 @@ public class EstudanteParametrosReference {
 
         printEstudante.print(estudante01);
         printEstudante.print(estudante02);
+        System.out.println("\n======================\n");
+        printEstudante.print(estudante01);
+        printEstudante.print(estudante02);
     }
 }
