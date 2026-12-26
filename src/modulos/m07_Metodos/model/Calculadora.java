@@ -37,4 +37,21 @@ public class Calculadora {
         }
         System.out.printf("subtração deu igual a: %d", subtrair);
     }
+
+    public void multiplica(int num01){
+        Scanner scanner = new Scanner(System.in);
+        int multiplica = num01;
+
+        while ( num01 != 0){
+            System.out.print("Digite o num: ");
+            num01 = scanner.nextInt();
+
+            if (num01 == 0){
+                break;
+            }
+
+            multiplica = multiplica * num01;
+        }
+        System.out.printf("Multiplicação deu igual a: %d\n",multiplica);
+    }
 }
