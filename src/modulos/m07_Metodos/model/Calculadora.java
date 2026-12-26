@@ -26,13 +26,13 @@ public class Calculadora {
         System.out.print("Digite o num: ");
         int subtrair = scanner.nextInt(); // O 1º número define o valor inicial
 
-        while (subtrair != 0) {
+        while (true) {
             System.out.print("Digite o num: ");
             int num = scanner.nextInt();
             if (num == 0) {
                 break;
             }
-            subtrair = subtrair - num;
+            subtrair -= num;
         }
         System.out.printf("subtração deu igual a: %d", subtrair);
     }
