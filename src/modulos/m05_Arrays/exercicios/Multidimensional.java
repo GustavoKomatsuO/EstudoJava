@@ -1,4 +1,4 @@
-package modulos.m05_Arrays.exercicio;
+package modulos.m05_Arrays.exercicios;
 
 import java.util.Scanner;
 
