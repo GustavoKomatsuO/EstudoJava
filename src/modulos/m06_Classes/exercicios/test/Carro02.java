@@ -10,7 +10,7 @@ public class Carro02 {
         carro02.modelo = "Gran Luxo";
         carro02.ano = 1972;
 
-        System.out.println("Carro: ");
+        System.out.println("Carro02: ");
         System.out.printf("Nome: %s\nModelo: %s\nAno: %d", carro02.nome, carro02.modelo, carro02.ano);
     }
 }
