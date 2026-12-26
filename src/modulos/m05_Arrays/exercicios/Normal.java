@@ -1,4 +1,4 @@
-package modulos.m05_Arrays.exercicio;
+package modulos.m05_Arrays.exercicios;
 
 public class Normal {
     public static void main(String[] args) {
