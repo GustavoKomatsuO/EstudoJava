@@ -4,7 +4,6 @@ import java.util.Scanner;
 
 public class Calculadora {
 
-
     public void somar(){
         Scanner scanner = new Scanner(System.in);
 
@@ -54,4 +53,22 @@ public class Calculadora {
         }
         System.out.printf("Multiplicação deu igual a: %d\n",multiplica);
     }
+
+    public double dividir(double num01){
+        Scanner scanner = new Scanner(System.in);
+        double divisao = num01;
+
+        while (num01 != 0){
+            System.out.print("Digite o num: ");
+            num01 = scanner.nextDouble();
+
+            if (num01 == 0){
+                break;
+            }
+            divisao = divisao / num01;
+        }
+        return divisao;
+    }
+
+    //Aula 47 é apenas ele explicando que da para usar o return em metodos void, usar o return como um break.
 }
