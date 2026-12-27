@@ -16,7 +16,7 @@ public class Funcionario {
     }
 
     public void mediaSalarios(){
-        if (salario.length == 0){
+        if (salario == null || salario.length == 0) {
             return;
         }
         double soma = 0;
