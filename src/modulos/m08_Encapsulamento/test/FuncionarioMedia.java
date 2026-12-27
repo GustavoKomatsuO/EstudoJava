@@ -7,7 +7,7 @@ public class FuncionarioMedia {
         Funcionario funcionario = new Funcionario();
         funcionario.setNome("Jorge");
         funcionario.setIdade(24);
-        funcionario.setSalario(new double[]{900, 1200, 2000});
+        funcionario.setSalario(new double[]{});
 
         funcionario.print();
         funcionario.mediaSalarios();
