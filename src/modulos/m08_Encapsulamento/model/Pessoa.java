@@ -5,6 +5,8 @@ public class Pessoa {
     private int idade;
     private char sexo;
 
+    //Na aula 55 ele apenas disse que não é bom usa o get ao ives de this, porque o this ele ja pega o
+    //valor que esta guardado no espaço em memoria.
     public void print(){
         System.out.println("-------------");
         System.out.println(this.nome);
