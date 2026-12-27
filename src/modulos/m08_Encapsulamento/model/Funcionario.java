@@ -16,6 +16,9 @@ public class Funcionario {
     }
 
     public void mediaSalarios(){
+        if (salario == null){
+            return;
+        }
         double soma = 0;
         for (int i = 0; i < this.salario.length; i++) {
             soma += this.salario[i];

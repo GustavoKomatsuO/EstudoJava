@@ -15,6 +15,6 @@ public class PessoaPrivate {
         System.out.println("-------------");
         System.out.printf("getNome: %s\n",pessoa.getNome());
         System.out.printf("getIdade: %d\n",pessoa.getIdade());
-        System.out.printf("getNome: %s",pessoa.getSexo());
+        System.out.printf("getSexo: %s",pessoa.getSexo());
     }
 }
